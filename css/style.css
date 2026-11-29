@@ -242,3 +242,5 @@ textarea.field:focus, input.field:focus { outline: 2px solid var(--green); borde
   .manage-tools { max-width: 480px; }
 }
 @media (min-width: 1300px) { #rows { grid-template-columns: 1fr 1fr 1fr; } }
+
+.deck-filter { margin: 0 0 14px; }

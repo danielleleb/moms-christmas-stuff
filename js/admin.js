@@ -58,7 +58,20 @@ const STEPS = [
 ];
 
 const setupEl = document.getElementById('setup');
-let pos = 0;           // index into catalog
+let deck = [];         // items the Set up carousel walks through
+let deckMode = 'todo'; // 'todo' = only items missing a name or price, 'all' = everything
+let pos = 0;           // index into deck
+
+// Snapshot, so items finished while she works don't vanish from under her.
+function buildDeck(mode) {
+  deckMode = mode;
+  deck = mode === 'todo' ? catalog.filter((it) => !isComplete(it.id)) : catalog.slice();
+}
+function switchDeck(mode) {
+  buildDeck(mode);
+  if (!deck.length) return renderAllDone();
+  goItem(0);
+}
 let step = 0;          // index into STEPS
 let phase = 'ask';     // ask | listening | review | typing | done
 let heard = '';
@@ -67,31 +80,38 @@ let error = '';
 let stopListening = null;
 
 function firstIncomplete(from = 0) {
-  for (let k = 0; k < catalog.length; k++) {
-    const i = (from + k) % catalog.length;
-    if (!isComplete(catalog[i].id)) return i;
+  for (let k = 0; k < deck.length; k++) {
+    const i = (from + k) % deck.length;
+    if (!isComplete(deck[i].id)) return i;
   }
   return -1;
 }
 
 function goItem(i) {
   if (stopListening) stopListening();
-  pos = Math.max(0, Math.min(catalog.length - 1, i));
+  pos = Math.max(0, Math.min(deck.length - 1, i));
   step = 0; phase = 'ask'; heard = ''; proposal = null; error = '';
   renderSetup();
+  window.scrollTo({ top: 0 });
 }
 
 function renderSetup() {
   if (!catalog.length) { setupEl.innerHTML = '<p class="empty">No photos have been added yet.</p>'; return; }
-  const item = catalog[pos];
+  if (!deck.length) return renderAllDone();
+  const item = deck[pos];
   const l = listings[item.id] || {};
-  const doneCount = catalog.filter((it) => isComplete(it.id)).length;
+  const doneCount = deck.filter((it) => isComplete(it.id)).length;
+  const todoCount = catalog.filter((it) => !isComplete(it.id)).length;
 
   setupEl.innerHTML = `
+    <div class="filters deck-filter">
+      <button class="chip ${deckMode === 'todo' ? 'on' : ''}" data-deck="todo">Not done yet (${todoCount})</button>
+      <button class="chip ${deckMode === 'all' ? 'on' : ''}" data-deck="all">All items (${catalog.length})</button>
+    </div>
     <div class="item-nav">
       <button class="round" id="prev" aria-label="Previous item" ${pos === 0 ? 'disabled' : ''}>&#8249;</button>
-      <div class="label">Item #${item.id}<small>${pos + 1} of ${catalog.length} · ${doneCount} done</small></div>
-      <button class="round" id="next" aria-label="Next item" ${pos === catalog.length - 1 ? 'disabled' : ''}>&#8250;</button>
+      <div class="label">Item #${item.id}<small>${pos + 1} of ${deck.length} · ${doneCount} done</small></div>
+      <button class="round" id="next" aria-label="Next item" ${pos === deck.length - 1 ? 'disabled' : ''}>&#8250;</button>
     </div>
     <div class="setup-cols">
       <div class="setup-media">
@@ -106,15 +126,16 @@ function renderSetup() {
     </div>`;
 
   viewer($('#photos'), item.media);
+  setupEl.querySelectorAll('[data-deck]').forEach((b) => { b.onclick = () => switchDeck(b.dataset.deck); });
   $('#prev').onclick = () => goItem(pos - 1);
   $('#next').onclick = () => goItem(pos + 1);
-  onSwipe($('#card'), () => pos < catalog.length - 1 && goItem(pos + 1), () => pos > 0 && goItem(pos - 1));
+  onSwipe($('#card'), () => pos < deck.length - 1 && goItem(pos + 1), () => pos > 0 && goItem(pos - 1));
   renderCard();
 }
 
 function renderCard() {
   const card = $('#card');
-  const item = catalog[pos];
+  const item = deck[pos];
   const l = listings[item.id] || {};
   const s = STEPS[step];
 
@@ -130,8 +151,8 @@ function renderCard() {
       </div>`;
     $('#go-next').onclick = () => {
       const n = firstIncomplete(pos + 1);
-      if (n === -1) return renderAllDone();
-      goItem(n);
+      if (n !== -1) return goItem(n);
+      switchDeck('todo');
     };
     $('#redo').onclick = () => { step = 0; phase = 'ask'; renderSetup(); };
     return;
@@ -242,7 +263,7 @@ function startListening() {
 }
 
 async function commit(value) {
-  const item = catalog[pos];
+  const item = deck[pos];
   const s = STEPS[step];
   const patch = { [s.key]: value };
   if (!(listings[item.id] || {}).status) patch.status = 'available';
@@ -266,15 +287,16 @@ function skip() {
 function advance(skipped = false) {
   error = ''; heard = ''; proposal = null;
   if (step < STEPS.length - 1) { step++; phase = 'ask'; return renderSetup(); }
-  const id = catalog[pos].id;
+  const id = deck[pos].id;
   if (isComplete(id)) { phase = 'done'; toast(skipped ? `#${id} kept as is` : `Saved #${id}`); return renderSetup(); }
   // Name or price still missing: leave it in the to-do list and move on.
   toast(`Skipped #${id}. It stays on your to-do list.`);
-  for (let k = 1; k < catalog.length; k++) {
-    const i = (pos + k) % catalog.length;
-    if (!isComplete(catalog[i].id)) return goItem(i);
+  for (let k = 1; k < deck.length; k++) {
+    const i = (pos + k) % deck.length;
+    if (!isComplete(deck[i].id)) return goItem(i);
   }
-  goItem(Math.min(pos + 1, catalog.length - 1));
+  if (pos < deck.length - 1) return goItem(pos + 1);
+  switchDeck('todo');
 }
 
 function renderAllDone() {
@@ -282,7 +304,7 @@ function renderAllDone() {
     <p>Every item has a name and price. You can change anything, or mark items sold, under <strong>All items</strong>.</p>
     <div class="actions"><button class="btn primary" id="to-manage">Go to All items</button><button class="btn quiet" id="review">Review from the start</button></div></div>`;
   $('#to-manage').onclick = () => showTab('manage');
-  $('#review').onclick = () => goItem(0);
+  $('#review').onclick = () => switchDeck('all');
 }
 
 // ---------- Manage list ----------
@@ -435,8 +457,7 @@ if (!ok) {
     listings = { ...data };
     if (first) {
       first = false;
-      const n = firstIncomplete(0);
-      if (n === -1 && catalog.length) renderAllDone(); else goItem(Math.max(n, 0));
+      switchDeck('todo');
     } else if (!manageEl.hidden) {
       renderRows();
     }
