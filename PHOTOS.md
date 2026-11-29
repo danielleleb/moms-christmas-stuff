@@ -1,5 +1,7 @@
 # Photo grouping
 
+**Batch 2 (9 photos, items #39–47):** one item per photo, none blurry. The second musical lantern was not in this batch.
+
 43 files from the "christmas stuff" Drive folder (40 photos, 3 videos) became **38 items**.
 The descriptions are only my guesses to help you match items; Mom gives the real names on the Sale Manager page.
 
@@ -51,3 +53,12 @@ The descriptions are only my guesses to help you match items; Mom gives the real
 | 36 | Santa suit basket | IMG_4527 |
 | 37 | Two gold angel candle lanterns | IMG_4528 |
 | 38 | Musical lantern with snow scene (video) | IMG_4450 |
+| 39 | Fleece snowman door/wall hanging | IMG_4529 |
+| 40 | Two ceramic Santas (tall Santa, and Santa with snowman) | IMG_2942 |
+| 41 | Set of poinsettia & ribbon drinking glasses | IMG_2895 |
+| 42 | Four poinsettia & holly drinking glasses | IMG_2896 |
+| 43 | Candy cane striped tall glasses | IMG_2897 |
+| 44 | Christmas geese drinking glasses | IMG_2898 |
+| 45 | Rocking horse glass and frosted holly glass | IMG_2899 |
+| 46 | Ceramic Santa figure with tall hat | IMG_2947 |
+| 47 | "Celebrate Friends & Family" snowman lamp | IMG_2948 |
