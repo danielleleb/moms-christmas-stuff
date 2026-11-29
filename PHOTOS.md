@@ -1,0 +1,53 @@
+# Photo grouping
+
+43 files from the "christmas stuff" Drive folder (40 photos, 3 videos) became **38 items**.
+The descriptions are only my guesses to help you match items; Mom gives the real names on the Sale Manager page.
+
+**Grouped (same item, several shots):** #5 (IMG_4474 + 4475), #10 (IMG_4482 + 4483), #22 (IMG_4511 + 4512), #38 (still + video).
+
+**Blurry or unclear:** no item has all of its photos blurry. #7 (SNOW sign) and #23 (Merry Christmas sign) are slightly soft but readable.
+
+**Not included:** IMG_4448.mov and IMG_4451.mov are over the Drive connector's 10 MB download limit, so I couldn't see them.
+
+**Privacy:** photos were resized to 1600px and saved without metadata, so they don't carry the phone's GPS location.
+
+| # | My guess at the item | Source files |
+|---|---|---|
+| 1 | Snowman figurine holding a teacup | IMG_4470 |
+| 2 | "Greetings" snowman tealight holder | IMG_4471 |
+| 3 | Wall basket with snowman and greenery | IMG_4472 |
+| 4 | Two boxed Santa figures | IMG_4473 |
+| 5 | "Santa Stops Here" countdown sign | IMG_4474, IMG_4475 |
+| 6 | Clear/silver Santa figure | IMG_4476 |
+| 7 | "SNOW" sign with snowman | IMG_4477 |
+| 8 | Metal snowman star | IMG_4478 |
+| 9 | Two lighted glass blocks with bows | IMG_4481 |
+| 10 | Light-up candle block with snowmen | IMG_4482, IMG_4483 |
+| 11 | Ceramic snowman in plaid | IMG_4484 |
+| 12 | Lantern with tree inside | IMG_4485 |
+| 13 | Framed "All Hearts Come Home for Christmas" picture | IMG_4486 |
+| 14 | Stocking | IMG_4487 |
+| 15 | Red embossed metal star | IMG_4488 |
+| 16 | Wire tree with jingle bells | IMG_4489 |
+| 17 | Pair of red-stem holly glasses | IMG_4490 |
+| 18 | Framed "Guardian angels" print (1993) | IMG_4491 |
+| 19 | Metal ice skate | IMG_4508 |
+| 20 | "Warm Winter Welcome" snowman plate | IMG_4509 |
+| 21 | "Let It Snow" snowman shelf sign | IMG_4510 |
+| 22 | Plush snowman family display | IMG_4511, IMG_4512 |
+| 23 | "Merry Christmas" porch sign with bow | IMG_4513 |
+| 24 | "Believe" Santa-belt porch sign | IMG_4514 |
+| 25 | Glass bead tree | IMG_4515 |
+| 26 | Light-up snowman with top hat | IMG_4516 |
+| 27 | Flying snowman on a stand | IMG_4517 |
+| 28 | Snowman on a unicycle | IMG_4518 |
+| 29 | Snowman lamp / tealight holder | IMG_4519 |
+| 30 | Snowman top-hat lamp | IMG_4520 |
+| 31 | "Snowflakes are angel kisses" snowman lamp | IMG_4521 |
+| 32 | Snowman bench box | IMG_4522 |
+| 33 | Two snowman barn stars | IMG_4523 |
+| 34 | "'Tis the Season" metal shopping ladies (set of 3) | IMG_4524 |
+| 35 | Two lighted gift boxes | IMG_4525 |
+| 36 | Santa suit basket | IMG_4527 |
+| 37 | Two gold angel candle lanterns | IMG_4528 |
+| 38 | Musical lantern with snow scene (video) | IMG_4450 |
