@@ -150,14 +150,12 @@ function renderCard() {
       ${error ? `<div class="warn">${esc(error)}</div>` : ''}
       <div class="actions">
         <button class="btn" id="type">Type it instead</button>
-        ${s.optional ? '<button class="btn quiet" id="skip">Skip, no description</button>' : ''}
-        ${currentText ? '<button class="btn quiet" id="keep">Keep current</button>' : ''}
+        <button class="btn quiet" id="skip">Skip ${s.label.toLowerCase()} &#8250;</button>
       </div>
       ${s.key === 'price' ? '<div class="price-quick"><button class="small-btn" data-p="free">Free</button><button class="small-btn" data-p="offer">Best offer</button></div>' : ''}`;
     if (canSpeak) $('#mic').onclick = () => (listening ? stopListening && stopListening() : startListening());
     $('#type').onclick = () => { if (stopListening) stopListening(); phase = 'typing'; proposal = null; renderCard(); };
-    if ($('#skip')) $('#skip').onclick = () => commit('');
-    if ($('#keep')) $('#keep').onclick = () => advance();
+    $('#skip').onclick = skip;
     card.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => { proposal = { type: b.dataset.p, amount: null, obo: false }; phase = 'review'; heard = ''; renderCard(); }; });
     if (!canSpeak && phase === 'ask') { phase = 'typing'; renderCard(); }
     return;
@@ -175,10 +173,12 @@ function renderCard() {
           ${canSpeak ? `<button class="btn" id="again">${MIC} Try again</button>` : ''}
           <button class="btn" id="fix">&#9998; Fix it myself</button>
         </div>
+        <button class="btn quiet" id="skip">Skip ${s.label.toLowerCase()} &#8250;</button>
       </div>`;
     $('#ok').onclick = () => commit(proposal);
     if ($('#again')) $('#again').onclick = () => startListening();
     $('#fix').onclick = () => { phase = 'typing'; renderCard(); };
+    $('#skip').onclick = skip;
     return;
   }
 
@@ -192,7 +192,7 @@ function renderCard() {
       <div class="actions">
         <button class="btn primary" id="save">Save</button>
         ${canSpeak ? `<button class="btn" id="speak">${MIC} Speak instead</button>` : ''}
-        ${s.optional ? '<button class="btn quiet" id="skip">Skip, no description</button>' : ''}
+        <button class="btn quiet" id="skip">Skip ${s.label.toLowerCase()} &#8250;</button>
       </div>`;
     const txt = $('#txt');
     txt.focus();
@@ -208,7 +208,7 @@ function renderCard() {
     };
     if (s.key !== 'description') txt.onkeydown = (e) => { if (e.key === 'Enter') $('#save').click(); };
     if ($('#speak')) $('#speak').onclick = () => startListening();
-    if ($('#skip')) $('#skip').onclick = () => commit('');
+    $('#skip').onclick = skip;
   }
 }
 
@@ -256,11 +256,25 @@ async function commit(value) {
   advance();
 }
 
-function advance() {
+// Moves to the next step without saving; whatever is already saved stays.
+function skip() {
+  if (stopListening) stopListening();
+  phase = 'ask';
+  advance(true);
+}
+
+function advance(skipped = false) {
   error = ''; heard = ''; proposal = null;
-  if (step < STEPS.length - 1) { step++; phase = 'ask'; }
-  else { phase = 'done'; toast(`Saved #${catalog[pos].id}`); }
-  renderSetup();
+  if (step < STEPS.length - 1) { step++; phase = 'ask'; return renderSetup(); }
+  const id = catalog[pos].id;
+  if (isComplete(id)) { phase = 'done'; toast(skipped ? `#${id} kept as is` : `Saved #${id}`); return renderSetup(); }
+  // Name or price still missing: leave it in the to-do list and move on.
+  toast(`Skipped #${id}. It stays on your to-do list.`);
+  for (let k = 1; k < catalog.length; k++) {
+    const i = (pos + k) % catalog.length;
+    if (!isComplete(catalog[i].id)) return goItem(i);
+  }
+  goItem(Math.min(pos + 1, catalog.length - 1));
 }
 
 function renderAllDone() {
