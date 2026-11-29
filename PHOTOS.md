@@ -1,5 +1,7 @@
 # Photo grouping
 
+**Batch 4 (11 photos, items #56–63):** grouped #58 (IMG_4461+4462), #60 (IMG_4464+4465), #61 (IMG_4466+4467). None blurry.
+
 **Batch 3 (8 photos, items #48–55):** one item per photo, none blurry.
 
 **Batch 2 (9 photos, items #39–47):** one item per photo, none blurry. The second musical lantern was not in this batch.
@@ -72,3 +74,11 @@ The descriptions are only my guesses to help you match items; Mom gives the real
 | 53 | Snowmen shadow box (white frame) | IMG_4505 |
 | 54 | Skiing snowman figure | IMG_4506 |
 | 55 | "Jolly Holidays" snowman tissue box cover | IMG_4507 |
+| 56 | Snowman head with fleece hat and scarf | IMG_4459 |
+| 57 | Pair of glitter wire snowmen with top hats | IMG_4460 |
+| 58 | Set of 4 electric window candles | IMG_4461, IMG_4462 |
+| 59 | Metal Christmas tree with jingle bells on wood base | IMG_4463 |
+| 60 | Ceramic snowman tealight lamp (front and back) | IMG_4464, IMG_4465 |
+| 61 | Gingerbread man tealight holder (front and back) | IMG_4466, IMG_4467 |
+| 62 | Ceramic Santa with sack | IMG_4468 |
+| 63 | Snowman candle holder | IMG_4469 |

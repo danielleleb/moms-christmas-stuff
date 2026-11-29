@@ -387,5 +387,64 @@
    "photos/055-1.jpg"
   ],
   "unclear": false
+ },
+ {
+  "id": 56,
+  "media": [
+   "photos/056-1.jpg"
+  ],
+  "unclear": false
+ },
+ {
+  "id": 57,
+  "media": [
+   "photos/057-1.jpg"
+  ],
+  "unclear": false
+ },
+ {
+  "id": 58,
+  "media": [
+   "photos/058-1.jpg",
+   "photos/058-2.jpg"
+  ],
+  "unclear": false
+ },
+ {
+  "id": 59,
+  "media": [
+   "photos/059-1.jpg"
+  ],
+  "unclear": false
+ },
+ {
+  "id": 60,
+  "media": [
+   "photos/060-1.jpg",
+   "photos/060-2.jpg"
+  ],
+  "unclear": false
+ },
+ {
+  "id": 61,
+  "media": [
+   "photos/061-1.jpg",
+   "photos/061-2.jpg"
+  ],
+  "unclear": false
+ },
+ {
+  "id": 62,
+  "media": [
+   "photos/062-1.jpg"
+  ],
+  "unclear": false
+ },
+ {
+  "id": 63,
+  "media": [
+   "photos/063-1.jpg"
+  ],
+  "unclear": false
  }
 ]
