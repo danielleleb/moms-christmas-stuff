@@ -4,8 +4,8 @@ A free, temporary sale site with two pages:
 
 | Page | Link | Who |
 |---|---|---|
-| Shop | `https://<user>.github.io/christmas-sale/` | Shoppers: browse items, see item numbers and whether each is available, pending or sold |
-| Sale Manager | `https://<user>.github.io/christmas-sale/admin.html#key=<SECRET>` | Mom (and anyone you share that link with): name, describe and price items by voice, then mark them sold/pending |
+| Shop | `https://<user>.github.io/moms-christmas-stuff/` | Shoppers: browse items, see item numbers and whether each is available, pending or sold |
+| Sale Manager | `https://<user>.github.io/moms-christmas-stuff/admin.html#key=<SECRET>` | Mom (and anyone you share that link with): name, describe and price items by voice, then mark them sold/pending |
 
 No build step and no paid services: GitHub Pages hosts it, Firebase's free tier stores names, prices and statuses, and voice uses the browser's built-in speech recognition (Chrome, Edge and Safari, including iPhone).
 
@@ -30,7 +30,7 @@ To revoke a link, delete that `secrets` document and create a new one.
 
 ## Host on GitHub Pages
 
-Repo **Settings → Pages → Deploy from a branch → `main` / root**. The site appears at `https://<user>.github.io/christmas-sale/` within a minute or two.
+Repo **Settings → Pages → Deploy from a branch → `main` / root**. The site appears at `https://<user>.github.io/moms-christmas-stuff/` within a minute or two.
 
 ## Adding photos
 

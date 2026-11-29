@@ -214,3 +214,31 @@ textarea.field:focus, input.field:focus { outline: 2px solid var(--green); borde
 .field-help { font-size: 13px; color: var(--muted); margin-top: 4px; }
 .gate { max-width: 420px; margin: 15vh auto; text-align: center; padding: 0 16px; }
 .gate h1 { color: var(--green); margin-bottom: 10px; }
+
+/* ===== Tablet & laptop ===== */
+@media (hover: hover) {
+  .card { transition: transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(60, 40, 20, .08), 0 10px 28px rgba(60, 40, 20, .12); }
+  .chip:hover:not(.on), .btn:hover:not(.primary), .small-btn:hover, .seg button:hover:not(.on), .round:hover:not(:disabled) { background: var(--surface-2); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .viewer-nav:hover { background: rgba(0, 0, 0, .65); }
+}
+@media (min-width: 700px) {
+  .grid { gap: 20px; }
+  .photo-box { height: min(56vh, 520px); }
+}
+/* Side-by-side setup on iPad landscape and laptops */
+@media (min-width: 900px) {
+  .setup { max-width: 1100px; padding-top: 24px; }
+  .setup-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .setup-media { position: sticky; top: 80px; }
+  .photo-box { height: calc(100vh - 220px); max-height: 680px; min-height: 360px; }
+  .setup-flow .steps { margin-top: 0; }
+  .item-nav { max-width: 520px; margin: 0 auto 16px; }
+  .manage { max-width: 1100px; }
+  #rows { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #rows .row-item { margin-bottom: 0; }
+  #rows .empty { grid-column: 1 / -1; }
+  .manage-tools { max-width: 480px; }
+}
+@media (min-width: 1300px) { #rows { grid-template-columns: 1fr 1fr 1fr; } }

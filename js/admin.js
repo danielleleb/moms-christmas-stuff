@@ -93,11 +93,17 @@ function renderSetup() {
       <div class="label">Item #${item.id}<small>${pos + 1} of ${catalog.length} · ${doneCount} done</small></div>
       <button class="round" id="next" aria-label="Next item" ${pos === catalog.length - 1 ? 'disabled' : ''}>&#8250;</button>
     </div>
-    <div class="photo-box" id="photos"></div>
-    <p class="photo-count">${item.media.length > 1 ? `${item.media.length} photos/videos · swipe to see them all` : '1 photo'}</p>
-    ${item.unclear ? '<div class="warn">These photos may be blurry or unclear. Consider adding a better photo.</div>' : ''}
-    <div class="steps">${STEPS.map((s, i) => `<span class="${i === step && phase !== 'done' ? 'on' : (l[s.key] ? 'done' : '')}">${s.label}</span>`).join('')}</div>
-    <div class="prompt-card" id="card"></div>`;
+    <div class="setup-cols">
+      <div class="setup-media">
+        <div class="photo-box" id="photos"></div>
+        <p class="photo-count">${item.media.length > 1 ? `${item.media.length} photos/videos · swipe or use the arrows to see them all` : '1 photo'}</p>
+        ${item.unclear ? '<div class="warn">These photos may be blurry or unclear. Consider adding a better photo.</div>' : ''}
+      </div>
+      <div class="setup-flow">
+        <div class="steps">${STEPS.map((s, i) => `<span class="${i === step && phase !== 'done' ? 'on' : (l[s.key] ? 'done' : '')}">${s.label}</span>`).join('')}</div>
+        <div class="prompt-card" id="card"></div>
+      </div>
+    </div>`;
 
   viewer($('#photos'), item.media);
   $('#prev').onclick = () => goItem(pos - 1);
