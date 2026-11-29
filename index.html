@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Decorations Sale</title>
+  <meta name="description" content="Christmas decorations for sale. Message the item numbers you're interested in.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+</head>
+<body>
+  <div class="demo-banner" id="demo" hidden>Demo mode: Firebase isn't set up yet, so changes only show in this browser.</div>
+  <header class="hero wrap">
+    <h1>Christmas Decorations Sale</h1>
+    <p id="contact"></p>
+  </header>
+  <main class="wrap">
+    <div class="filters" id="filters">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="available">Available</button>
+      <button class="chip" data-f="pending">Pending</button>
+      <button class="chip" data-f="sold">Sold</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nothing here right now.</p>
+  </main>
+  <script type="module" src="js/shop.js"></script>
+</body>
+</html>

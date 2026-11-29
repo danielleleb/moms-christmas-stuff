@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anyone can read listings (the public shop).
+    // Only signed-in users who registered a valid admin key can write them.
+    match /items/{itemId} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // An anonymous user registers itself as admin by presenting a key that
+    // exists as a document ID in /secrets. Nobody can read or list secrets
+    // or admins from the website.
+    match /admins/{uid} {
+      allow read: if false;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && exists(/databases/$(database)/documents/secrets/$(request.resource.data.key));
+    }
+
+    match /secrets/{key} {
+      allow read, write: if false;
+    }
+  }
+}
