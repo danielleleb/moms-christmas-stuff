@@ -1,5 +1,7 @@
 # Photo grouping
 
+**Batch 3 (8 photos, items #48–55):** one item per photo, none blurry.
+
 **Batch 2 (9 photos, items #39–47):** one item per photo, none blurry. The second musical lantern was not in this batch.
 
 43 files from the "christmas stuff" Drive folder (40 photos, 3 videos) became **38 items**.
@@ -62,3 +64,11 @@ The descriptions are only my guesses to help you match items; Mom gives the real
 | 45 | Rocking horse glass and frosted holly glass | IMG_2899 |
 | 46 | Ceramic Santa figure with tall hat | IMG_2947 |
 | 47 | "Celebrate Friends & Family" snowman lamp | IMG_2948 |
+| 48 | Standing plush snowman holding a gift | IMG_4500 |
+| 49 | Teddy bear in white coat with tree | IMG_4501 |
+| 50 | Woodland Santa in buffalo plaid with nest | IMG_4502 |
+| 51 | Framed snowmen painting (red frame) | IMG_4503 |
+| 52 | Standing plush snowman in red coat | IMG_4504 |
+| 53 | Snowmen shadow box (white frame) | IMG_4505 |
+| 54 | Skiing snowman figure | IMG_4506 |
+| 55 | "Jolly Holidays" snowman tissue box cover | IMG_4507 |
